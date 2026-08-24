@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python environments
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Node
+node_modules/
+
+# Frontend build
+dist/
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python caches
+.pytest_cache/
+.mypy_cache/
+
+# Uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
