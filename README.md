@@ -4,25 +4,32 @@
 
 SmartHire AI is an AI-assisted recruitment platform designed to help recruiters analyze job descriptions, screen candidate resumes, rank applicants, identify skill gaps, and generate explainable hiring insights.
 
-Instead of relying only on simple keyword matching, SmartHire combines:
+The platform combines deterministic screening logic with semantic matching and structured extraction to provide a more transparent alternative to simple keyword-based resume screening.
 
-- Resume PDF extraction
-- Structured resume analysis
+SmartHire AI supports:
+
 - Job description analysis
+- PDF resume parsing
+- Structured resume extraction
 - Skill normalization
 - Exact skill matching
 - Semantic skill matching
 - Hybrid matching
 - Experience matching
 - Education matching
-- Project relevance
+- Project relevance scoring
 - Weighted candidate scoring
+- SHORTLIST / REVIEW / REJECT recommendations
+- Multiple candidates per job
 - Candidate ranking
-- Explainable recommendations
-- Skill-gap analysis
+- Screening history
 - Candidate strengths
+- Skill-gap analysis
+- Skill-level evidence
 - Interview-question generation
 - Candidate comparison
+- Recruiter dashboard
+- PostgreSQL persistence
 
 ---
 
@@ -37,10 +44,11 @@ Manually reviewing every resume can be:
 - Difficult to scale
 - Prone to keyword bias
 - Difficult to explain
+- Hard to compare objectively across candidates
 
-Traditional Applicant Tracking Systems may also reject candidates when their resumes use terminology different from the job description.
+Traditional resume-screening systems may also fail when a resume and job description use different terminology for the same skill.
 
-For example:
+Examples include:
 
 - AWS vs Amazon Web Services
 - Postgres vs PostgreSQL
@@ -48,37 +56,57 @@ For example:
 - Kubernetes vs K8s
 - NLP vs Natural Language Processing
 
-SmartHire AI solves this using normalization, exact matching, semantic similarity and transparent weighted scoring.
+A candidate may have the required knowledge but still be missed by a strict keyword-based system.
+
+SmartHire AI addresses this by combining:
+
+- Skill normalization
+- Exact matching
+- Semantic similarity
+- Hybrid skill matching
+- Transparent weighted scoring
+- Explainable recommendations
+- Candidate ranking
+- Skill-gap analysis
+
+The system is designed to support recruiters rather than replace them.
 
 ---
 
 # 2. Solution
 
-SmartHire AI allows a recruiter to:
+SmartHire AI provides an end-to-end workflow for screening multiple candidates against the same job.
+
+The recruiter can:
 
 1. Enter a job description.
-2. Extract structured job requirements.
+2. Analyze and extract structured job requirements.
 3. Create a job in the system.
-4. Upload multiple PDF resumes.
-5. Extract candidate information.
+4. Upload multiple candidate resumes in PDF format.
+5. Extract structured candidate information.
 6. Normalize candidate skills.
-7. Compare candidate skills with job requirements.
-8. Calculate multiple matching scores.
-9. Generate a final candidate score.
-10. Produce a hiring recommendation.
-11. Rank candidates for the same job.
-12. Explain why each candidate received their score.
-13. Identify candidate strengths and skill gaps.
-14. Generate interview questions.
-15. Compare candidates.
+7. Compare candidate skills against job requirements.
+8. Perform exact and semantic matching.
+9. Evaluate experience and education.
+10. Evaluate project relevance.
+11. Calculate a weighted final score.
+12. Generate a recommendation.
+13. Store the screening result in PostgreSQL.
+14. Rank candidates for the same job.
+15. Identify candidate strengths.
+16. Identify missing required skills.
+17. Generate recruiter-facing interview questions.
+18. Compare candidates using scores, strengths and gaps.
 
 ---
 
 # 3. Main Features
 
-## Job Description Analysis
+## 3.1 Job Description Analysis
 
-SmartHire extracts:
+SmartHire analyzes raw job-description text and converts it into structured requirements.
+
+The extracted information can include:
 
 - Job role
 - Required skills
@@ -88,52 +116,34 @@ SmartHire extracts:
 - Responsibilities
 - Keywords
 
----
-
-## Resume Analysis
-
-SmartHire extracts:
-
-- Candidate name
-- Email
-- Phone number
-- Skills
-- Education
-- Projects
-- Technologies
-- Experience information
-
-PDF resumes are converted into clean text before further processing.
-
----
-
-## Skill Normalization
-
-Different names for the same technology are converted into a standard representation.
-
-Examples:
-
-| Resume Skill | Normalized Skill |
-|---|---|
-| Postgres | PostgreSQL |
-| Amazon Web Services | AWS |
-| PySpark | Spark |
-| K8s | Kubernetes |
-| NLP | Natural Language Processing |
-
----
-
-## Exact Skill Matching
-
-Normalized candidate skills are first compared directly against the job requirements.
-
 Example:
 
 ```text
-Required skill: AWS
-Candidate skill: Amazon Web Services
+Role:
+Data Engineer
 
-Normalized candidate skill: AWS
+Required Skills:
+Python
+AWS
+Spark
+PostgreSQL
 
-Result:
-EXACT_MATCH
+
+
+
+Preferred Skills:
+Docker
+Kubernetes
+
+Minimum Experience:
+3 years
+
+Education:
+Bachelor degree in Computer Science
+
+
+## Demo Video
+
+The complete SmartHire AI demo video is available here:
+
+[Watch SmartHire AI Demo Video](https://drive.google.com/file/d/12W3ye_uf26ITUfIA6HVPLlfmxZEaBbsI/view?usp=sharing)
